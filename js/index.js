@@ -1,4 +1,6 @@
 /**
+ * index20.js  (updated from index16_claude.js)
+ * ─────────────────────────────────────────────────────────────
  * Desktop : click a card → updates col-2 sidebar
  * Mobile  : tap a card   → opens modal
  * Hover   : only dims the emoji, to show the card is clickable
@@ -14,11 +16,13 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-// Published CSV of the tab.
-const CSV_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vR_9fjUG6GZtDOIcaSsNzG3e-ikSouoNptWZ5myeL15o4Oh7wfBVGNwJLpy5C3hyDFma71yVu9y5Bur/pub?gid=1108441569&single=true&output=csv";
-  // "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_9fjUG6GZtDOIcaSsNzG3e-ikSouoNptWZ5myeL15o4Oh7wfBVGNwJLpy5C3hyDFma71yVu9y5Bur/pub?gid=1047054854&single=true&output=csv";
-// ☝️ Replace with your published Google Sheet CSV URL
+// ---------- Config ----------
+// Link to the published CSV of the sheet tab, stored encoded (base64) and
+// decoded silently when the page runs.
+// To change it: in the browser console type  btoa("https://…your csv link…")
+// and paste the result between the quotes below.
+const _ref = "aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vc3ByZWFkc2hlZXRzL2QvZS8yUEFDWC0xdlJfOWZqVUc2R1p0RE9JY2FTc056RzNlLWlrU291b05wdFdaNW15ZUwxNW80T2g3d2ZCVkdOd0pMcHk1QzNoeURGbWE3MXlWdTl5NUJ1ci9wdWI/Z2lkPTExMDg0NDE1Njkmc2luZ2xlPXRydWUmb3V0cHV0PWNzdg==";
+const G_SHEET_URL = atob(_ref);
 
 // The columns the site uses. Everything else in the sheet is ignored (faster).
 const COLUMNS = [
@@ -27,8 +31,8 @@ const COLUMNS = [
 ];
 
 // Saved copy of the sheet in the browser. Tied to the CSV link, so pointing
-// CSV_URL at another tab drops the old copy automatically.
-const CACHE_KEY = "emojidb:players:" + CSV_URL.slice(-60);
+// G_SHEET_URL at another tab drops the old copy automatically.
+const CACHE_KEY = "emojidb:players:" + G_SHEET_URL.slice(-60);
 
 // Backup texts, used only if i18n.js has no "loading" / "error" entry
 const FALLBACK_TEXT = {
@@ -38,7 +42,7 @@ const FALLBACK_TEXT = {
 
 // ── State ─────────────────────────────────────────────────────
 let players       = [];
-//let currentLang   = localStorage.getItem("lang") === "en" ? "en" : "es";
+// let currentLang   = localStorage.getItem("lang") === "en" ? "en" : "es";
 let currentLang = localStorage.getItem("lang") === "es" ? "es" : "en";
 let sidebarPlayer = null; // player currently shown in the sidebar
 let modalPlayer   = null; // player currently shown in the modal
@@ -305,7 +309,7 @@ async function loadPlayers() {
 // Read the sheet and keep only the columns the site uses
 async function fetchPlayers() {
   if (typeof Papa === "undefined") throw new Error("PapaParse is not loaded");
-  const res = await fetch(CSV_URL);
+  const res = await fetch(G_SHEET_URL);
   if (!res.ok) throw new Error("Sheet request failed: HTTP " + res.status);
   const { data, meta } = Papa.parse(await res.text(), {
     header: true,
@@ -393,13 +397,11 @@ grid.addEventListener("click", (e) => {
 function fillProfile(els, player) {
   els.nick.textContent    = nicknameOf(player);
   els.name.textContent    = val(player.name);
-  els.pos.textContent     = val(player.position);
   els.country.textContent = val(player.country);
   els.active.textContent  = val(player.years_active);
   els.desc.textContent    = descOf(player);
   els.img.alt             = nicknameOf(player);
-  els.pos.textContent    = posOf(player);
-
+  els.pos.textContent     = posOf(player); // Spanish: position, English: position_eng
 
   // The photo is downloaded only now, when a player is opened (lazy loading).
   // Changing language doesn't download it again.
