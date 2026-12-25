@@ -1,6 +1,4 @@
 /**
- * index20.js  (updated from index16_claude.js)
- * ─────────────────────────────────────────────────────────────
  * Desktop : click a card → updates col-2 sidebar
  * Mobile  : tap a card   → opens modal
  * Hover   : only dims the emoji, to show the card is clickable
@@ -17,8 +15,6 @@
  */
 
 // Published CSV of the tab.
-// In Sheets: File → Share → Publish to web → pick that tab → CSV → copy link.
-// It should look like: .../pub?gid=1108441569&single=true&output=csv
 const CSV_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_9fjUG6GZtDOIcaSsNzG3e-ikSouoNptWZ5myeL15o4Oh7wfBVGNwJLpy5C3hyDFma71yVu9y5Bur/pub?gid=1108441569&single=true&output=csv";
   // "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_9fjUG6GZtDOIcaSsNzG3e-ikSouoNptWZ5myeL15o4Oh7wfBVGNwJLpy5C3hyDFma71yVu9y5Bur/pub?gid=1047054854&single=true&output=csv";
