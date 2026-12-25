@@ -42,7 +42,8 @@ const FALLBACK_TEXT = {
 
 // ── State ─────────────────────────────────────────────────────
 let players       = [];
-let currentLang   = localStorage.getItem("lang") === "en" ? "en" : "es";
+//let currentLang   = localStorage.getItem("lang") === "en" ? "en" : "es";
+let currentLang = localStorage.getItem("lang") === "es" ? "es" : "en";
 let sidebarPlayer = null; // player currently shown in the sidebar
 let modalPlayer   = null; // player currently shown in the modal
 let statusKind    = null; // "loading" | "error" | null (message shown in the grid)
