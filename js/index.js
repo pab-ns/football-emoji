@@ -1,18 +1,10 @@
 /**
- * index20.js  (updated from index16_claude.js)
  * ─────────────────────────────────────────────────────────────
  * Desktop : click a card → updates col-2 sidebar
  * Mobile  : tap a card   → opens modal
  * Hover   : only dims the emoji, to show the card is clickable
  * Language: two clickable labels (Spanish / English). Click one to switch.
  *
- * Speed: the grid draws instantly from a copy saved in the browser,
- * then the sheet is re-read in the background and the grid refreshes
- * only if something changed. Photos load only when a player is opened.
- *
- * CSV HEADERS (header row required, order doesn't matter):
- *   nickname | nickname_eng | emoji | name | country | position |
- *   years_active | desc | desc_eng | img
  * ─────────────────────────────────────────────────────────────
  */
 
